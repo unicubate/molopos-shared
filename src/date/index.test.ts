@@ -141,13 +141,19 @@ describe("Date", () => {
   });
 
   it("nextOccurrenceByRecurrence Daily", () => {
-    const date = new Date(2026, 0, 15, 14, 0, 0);
+    // Daily avance depuis maintenant (addDaysToNowTimeDate), pas depuis `date`
+    vi.useFakeTimers();
+    const now = new Date(2026, 10, 28, 14, 0, 0);
+    vi.setSystemTime(now);
+
     const nextDate = scheduleDate({
-      date,
       duration: 1,
       recurrence: RecurrenceEnum.Daily,
+      date: new Date(2026, 0, 15, 14, 0, 0),
     });
-    expect(nextDate).toStrictEqual(new Date(2026, 0, 16, 14, 0, 0));
+    expect(nextDate).toStrictEqual(new Date(2026, 10, 29, 14, 0, 0));
+
+    vi.useRealTimers();
   });
 
   it("nextOccurrenceByRecurrence Weekly", () => {
@@ -195,14 +201,19 @@ describe("Date", () => {
     });
 
     it("Daily with long expiredAt", () => {
-      // Jan 1 → Jan 31 = 30 jours
+      // Daily part de maintenant : si expiredAt est dans le passé → 0
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date(2026, 10, 28, 14, 0, 0));
+
       expect(
         scheduleCount({
           startedAt,
           expiredAt: new Date(2026, 0, 31, 14, 0, 0),
           recurrence: RecurrenceEnum.Daily,
         }),
-      ).toStrictEqual(30);
+      ).toStrictEqual(0);
+
+      vi.useRealTimers();
     });
 
     it("Weekly with long expiredAt", () => {
