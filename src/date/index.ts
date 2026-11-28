@@ -130,8 +130,7 @@ export const formateHHmm = (date: Date, locale: string) =>
  * @example
  * formateHH("2026-01-01T00:00:00Z"); // "00:00"
  */
-export const formateHH = (date: Date) =>
-  formatDateFns(date, "HH");
+export const formateHH = (date: Date) => formatDateFns(date, "HH");
 
 /**
  * @example
@@ -158,8 +157,7 @@ export const formatDateFnsToDdMMYYYYHHmm = (date: Date) =>
  * @example
  * formateDateMMyyyy("2026-01-01T00:00:00Z"); // "012026"
  */
-export const formateDateMMyyyy = (date: Date) =>
-  formatDateFns(date, "MMyyyy");
+export const formateDateMMyyyy = (date: Date) => formatDateFns(date, "MMyyyy");
 
 /**
  * @example
@@ -172,8 +170,7 @@ export const formateDateddMMyyyy = (date: Date) =>
  * @example
  * formateToyyyy("2026-01-01T00:00:00Z"); // 2026
  */
-export const formateToyyyy = (date: Date) =>
-  getYear(date);
+export const formateToyyyy = (date: Date) => getYear(date);
 
 /**
  * @example
@@ -230,7 +227,9 @@ export const addDaysToTimeDateNowUtc = (value: number) =>
  * addDaysToTimeDateStartOfDayNowUtc(1); // 2026-01-02 00:00:00
  */
 export const addDaysToTimeDateStartOfDayNowUtc = (value: number) =>
-  new Date(startOfDayFns(addDaysFns(new UTCDate(dateTimeNowUtc()), Number(value))));
+  new Date(
+    startOfDayFns(addDaysFns(new UTCDate(dateTimeNowUtc()), Number(value))),
+  );
 
 /**
  * @example
@@ -269,6 +268,13 @@ export const addDaysToTimeDate = (date: Date, value: number) =>
 
 /**
  * @example
+ * addDaysToNowTimeDate(1); // 2026-01-02
+ */
+export const addDaysToNowTimeDate = (date: Date, value: number) =>
+  addDaysFns(dateTimeNowUtc(), Number(value));
+
+/**
+ * @example
  * substrateDaysToTimeDateNowUtc(1); // 2026-01-02
  */
 export const substrateDaysToTimeDateNowUtc = (value: number) =>
@@ -287,10 +293,10 @@ const nextOccurrenceByRecurrence: Record<
   RecurrenceEnum,
   (date: Date, duration: number) => Date
 > = {
-  [RecurrenceEnum.Daily]: addDaysToTimeDate,
   [RecurrenceEnum.Weekly]: addWeeks,
-  [RecurrenceEnum.Monthly]: addMonthsToTimeDate,
   [RecurrenceEnum.Yearly]: addYearsFns,
+  [RecurrenceEnum.Daily]: addDaysToNowTimeDate,
+  [RecurrenceEnum.Monthly]: addMonthsToTimeDate,
   [RecurrenceEnum.Bimonthly]: addBimonthlyMonthsToTimeDate,
   [RecurrenceEnum.Trimestral]: addTrimestralMonthsToTimeDate,
   [RecurrenceEnum.Semestral]: addSemestralMonthsToTimeDate,
