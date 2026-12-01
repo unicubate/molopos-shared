@@ -174,12 +174,12 @@ export const calculateInterest = ({
   scheduleCount,
   recurrence,
 }: PropsInterest): CalculateInterestResult => {
-  const safeAmount = isNaNumber(Number(amountTotal));
-  const rate = (isNaNumber(Number(interest)) / 100) * Number(scheduleCount);
+  const safeAmount = isNaNumber(amountTotal);
+  const rate = fromCents(interest) * scheduleCount;
   const empty: CalculateInterestResult = {
+    interest,
     recurrence,
-    amountTotal: Number(amountTotal),
-    interest: Number(interest),
+    amountTotal: safeAmount,
     interestRecurrence: 0,
     amountInterestRecurrence: 0,
     amountRecurrence: 0,
@@ -187,11 +187,11 @@ export const calculateInterest = ({
     amountInterestTotal: 0,
   };
 
-  if (!Number.isFinite(Number(scheduleCount)) || Number(scheduleCount) <= 0) {
+  if (!Number.isFinite(scheduleCount) || scheduleCount <= 0) {
     return empty;
   }
 
-  const amountRecurrence = safeAmount / Number(scheduleCount);
+  const amountRecurrence = safeAmount / scheduleCount;
   const interestRecurrence = amountRecurrence * rate;
 
   return {
@@ -200,8 +200,8 @@ export const calculateInterest = ({
     recurrence,
     amountRecurrence,
     interestRecurrence,
-    amountInterestRecurrence: amountRecurrence + interestRecurrence,
-    interestTotal: interestRecurrence * Number(scheduleCount),
     amountInterestTotal: safeAmount * (1 + rate),
+    interestTotal: interestRecurrence * scheduleCount,
+    amountInterestRecurrence: amountRecurrence + interestRecurrence,
   };
 };
