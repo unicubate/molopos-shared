@@ -19,6 +19,7 @@ const isNaNumber = (value: number) => (!isNaN(Number(value)) ? value : 0);
 /**
  * @example
  * fromCents(2300) // 23
+ * example: 359 / 100 = 3.59 => 3.59€
  */
 export const fromCents = (value: number | string): number =>
   Number(value) / 100;
@@ -26,12 +27,14 @@ export const fromCents = (value: number | string): number =>
 /**
  * @example
  * toCents(23) // 2300
+ * example: 23 * 100 = 2300 => 2300€
  */
 export const toCents = (value: number | string): number => Number(value) * 100;
 
 /**
  * @example
  * calculVat({ value: 2300, percentage: 20 }) // 460
+ * example: 2300 * 20 / 100 = 460 => 460€
  */
 export const calculVat = ({
   value,
@@ -115,7 +118,7 @@ export const formatPercent = (value: number, locale?: string) => {
   const result = new Intl.NumberFormat(locale ?? LocaleEnum.en, {
     style: "percent",
     notation: "standard",
-    maximumFractionDigits: 1,
+    maximumFractionDigits: 2,
   }).format(newValue / 100);
   return result;
 };
