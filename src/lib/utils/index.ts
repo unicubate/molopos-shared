@@ -22,7 +22,7 @@ const isNaNumber = (value: number) => (!isNaN(Number(value)) ? value : 0);
  * example: 359 / 100 = 3.59 => 3.59€
  */
 export const fromCents = (value: number | string): number =>
-  Number(value) / 100;
+  toRounded(Number(value) / 100);
 
 /**
  * @example
