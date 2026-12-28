@@ -131,6 +131,26 @@ export const formateUnixIntegerToDate = (value: number) => {
 };
 
 /**
+ * Temps restant jusqu'à la fin d'essai. Diminue à l'approche de `date`.
+ * @example
+ * // maintenant = 2026-12-28 14:00:00, fin = 2026-12-30 16:30:00
+ * formateEndTrialDate(new Date(2026, 11, 30, 16, 30, 0)); // "2d 02:30:00"
+ */
+const pad2 = (value: number) => String(value).padStart(2, "0");
+export const formateEndTrialDate = (date: Date) => {
+  const end = date instanceof Date ? date : new Date(date);
+  const remainingMs = Math.max(0, end.getTime() - dateTimeNowUtc().getTime());
+  const totalSeconds = Math.floor(remainingMs / 1000);
+  const days = Math.floor(totalSeconds / 86_400);
+  const hours = Math.floor((totalSeconds % 86_400) / 3_600);
+  const minutes = Math.floor((totalSeconds % 3_600) / 60);
+  const seconds = totalSeconds % 60;
+  const clock = `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+
+  return { days, clock };
+};
+
+/**
  * @example
  * formateHHmm("2026-01-01T00:00:00Z", "en-US"); // "00:00"
  */

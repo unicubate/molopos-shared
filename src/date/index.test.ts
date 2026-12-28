@@ -12,6 +12,7 @@ import {
   scheduleCount,
   addMonthsToTimeUtcUnixInteger,
   formateUnixIntegerToDate,
+  formateEndTrialDate,
 } from "./index";
 import { RecurrenceEnum } from "../data/recurences";
 
@@ -74,6 +75,37 @@ describe("Date", () => {
     const unix = date.getTime() / 1000;
     const result = formateUnixIntegerToDate(unix);
     expect(result).toBe("2026-10-12 17:18:55.239");
+  });
+
+  it("formateEndTrialDate decreases as the end date approaches", () => {
+    vi.useFakeTimers();
+    const endTrial = new Date(2026, 11, 30, 16, 30, 0);
+
+    vi.setSystemTime(new Date(2026, 11, 28, 14, 0, 0));
+    expect(formateEndTrialDate(endTrial)).toStrictEqual({
+      days: 2,
+      clock: "02:30:00",
+    });
+
+    vi.setSystemTime(new Date(2026, 11, 30, 14, 0, 0));
+    expect(formateEndTrialDate(endTrial)).toStrictEqual({
+      days: 0,
+      clock: "02:30:00",
+    });
+
+    vi.setSystemTime(new Date(2026, 11, 30, 16, 29, 50));
+    expect(formateEndTrialDate(endTrial)).toStrictEqual({
+      days: 0,
+      clock: "00:00:10",
+    });
+
+    vi.setSystemTime(new Date(2026, 11, 30, 16, 30, 0));
+    expect(formateEndTrialDate(endTrial)).toStrictEqual({
+      days: 0,
+      clock: "00:00:00",
+    });
+
+    vi.useRealTimers();
   });
 
   it("formateDateMMyyyy", () => {
