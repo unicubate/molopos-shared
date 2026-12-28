@@ -1,6 +1,6 @@
 {
   "name": "mp-shared",
-  "version": "2.1.44",
+  "version": "2.1.45",
   "engines": {
     "npm": ">=12.2.0",
     "node": ">=26.13.1"
