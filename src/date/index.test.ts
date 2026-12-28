@@ -10,7 +10,7 @@ import {
   formateUnixIntegerPPp,
   scheduleDate,
   scheduleCount,
-  addMonthsToTimeNowUtcUnixInteger,
+  addMonthsToTimeUtcUnixInteger,
   formateUnixIntegerToDate,
 } from "./index";
 import { RecurrenceEnum } from "../data/recurences";
@@ -58,7 +58,7 @@ describe("Date", () => {
     const now = new Date(2026, 11, 28, 14, 0, 0);
     vi.setSystemTime(now);
 
-    const unix = addMonthsToTimeNowUtcUnixInteger(1);
+    const unix = addMonthsToTimeUtcUnixInteger({ month: 1 });
     const expected = new Date(2027, 0, 28, 14, 0, 0);
 
     expect(unix).toBe(Math.floor(expected.getTime() / 1000));

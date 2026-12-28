@@ -207,24 +207,48 @@ export const addDaysToTimeNowUtcDate = (value: number) =>
 
 /**
  * @example
- * addMonthsToTimeNowUtcDate(1); // 1719168000
+ * addMonthsToTimeUtcUnixInteger({ month: 1 }); // 1719168000
  */
-export const addMonthsToTimeNowUtcUnixInteger = (month: number) =>
-  Number(formatDateFns(addMonthsFns(dateTimeNowUtc(), Number(month)), "t"));
+export const addMonthsToTimeUtcUnixInteger = ({
+  date,
+  month,
+}: {
+  month: number;
+  date?: number;
+}) => {
+  const newDate = date ? new Date(Number(date) * 1000) : dateTimeNowUtc();
+  return Number(formatDateFns(addMonthsFns(newDate, Number(month)), "t"));
+};
 
 /**
  * @example
- * addDaysToTimeNowUtcUnixInteger(1); // 1719168000
+ * addDaysToTimeUtcUnixInteger({ day: 1 }); // 1719168000
  */
-export const addDaysToTimeNowUtcUnixInteger = (value: number) =>
-  Number(formatDateFns(addDaysFns(dateTimeNowUtc(), Number(value)), "t"));
+export const addDaysToTimeUtcUnixInteger = ({
+  date,
+  day,
+}: {
+  day: number;
+  date?: number;
+}) => {
+  const newDate = date ? new Date(Number(date) * 1000) : dateTimeNowUtc();
+  return Number(formatDateFns(addDaysFns(newDate, Number(day)), "t"));
+};
 
 /**
  * @example
- * addYearsToTimeNowUtcUnixInteger(1); // 1719168000
+ * addYearsToTimeUtcUnixInteger({ year: 1 }); // 1719168000
  */
-export const addYearsToTimeNowUtcUnixInteger = (value: number) =>
-  Number(formatDateFns(addYearsFns(dateTimeNowUtc(), Number(value)), "t"));
+export const addYearsToTimeUtcUnixInteger = ({
+  date,
+  year,
+}: {
+  year: number;
+  date?: number;
+}) => {
+  const newDate = date ? new Date(Number(date) * 1000) : dateTimeNowUtc();
+  return Number(formatDateFns(addYearsFns(newDate, Number(year)), "t"));
+};
 
 /**
  * @example
