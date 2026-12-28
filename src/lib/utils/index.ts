@@ -19,19 +19,22 @@ const isNaNumber = (value: number) => (!isNaN(Number(value)) ? value : 0);
 /**
  * @example
  * fromCents(2300) // 23
+ * example: 359 / 100 = 3.59 => 3.59€
  */
 export const fromCents = (value: number | string): number =>
-  Number(value) / 100;
+  toRounded(Number(value) / 100);
 
 /**
  * @example
  * toCents(23) // 2300
+ * example: 23 * 100 = 2300 => 2300€
  */
 export const toCents = (value: number | string): number => Number(value) * 100;
 
 /**
  * @example
  * calculVat({ value: 2300, percentage: 20 }) // 460
+ * example: 2300 * 20 / 100 = 460 => 460€
  */
 export const calculVat = ({
   value,
@@ -115,7 +118,7 @@ export const formatPercent = (value: number, locale?: string) => {
   const result = new Intl.NumberFormat(locale ?? LocaleEnum.en, {
     style: "percent",
     notation: "standard",
-    maximumFractionDigits: 1,
+    maximumFractionDigits: 2,
   }).format(newValue / 100);
   return result;
 };
@@ -174,12 +177,12 @@ export const calculateInterest = ({
   scheduleCount,
   recurrence,
 }: PropsInterest): CalculateInterestResult => {
-  const safeAmount = isNaNumber(Number(amountTotal));
-  const rate = (isNaNumber(Number(interest)) / 100) * Number(scheduleCount);
+  const safeAmount = isNaNumber(amountTotal);
+  const rate = fromCents(interest) * scheduleCount;
   const empty: CalculateInterestResult = {
+    interest,
     recurrence,
-    amountTotal: Number(amountTotal),
-    interest: Number(interest),
+    amountTotal: safeAmount,
     interestRecurrence: 0,
     amountInterestRecurrence: 0,
     amountRecurrence: 0,
@@ -187,11 +190,11 @@ export const calculateInterest = ({
     amountInterestTotal: 0,
   };
 
-  if (!Number.isFinite(Number(scheduleCount)) || Number(scheduleCount) <= 0) {
+  if (!Number.isFinite(scheduleCount) || scheduleCount <= 0) {
     return empty;
   }
 
-  const amountRecurrence = safeAmount / Number(scheduleCount);
+  const amountRecurrence = safeAmount / scheduleCount;
   const interestRecurrence = amountRecurrence * rate;
 
   return {
@@ -200,8 +203,8 @@ export const calculateInterest = ({
     recurrence,
     amountRecurrence,
     interestRecurrence,
-    amountInterestRecurrence: amountRecurrence + interestRecurrence,
-    interestTotal: interestRecurrence * Number(scheduleCount),
     amountInterestTotal: safeAmount * (1 + rate),
+    interestTotal: interestRecurrence * scheduleCount,
+    amountInterestRecurrence: amountRecurrence + interestRecurrence,
   };
 };

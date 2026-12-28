@@ -1,8 +1,8 @@
 {
   "name": "mp-shared",
-  "version": "2.1.43",
+  "version": "2.1.44",
   "engines": {
-    "npm": ">=11.20.0",
+    "npm": ">=12.2.0",
     "node": ">=26.13.1"
   },
   "contributors": [
@@ -22,12 +22,12 @@
     "@date-fns/utc": "^2.1.1",
     "class-transformer": "^0.5.1",
     "date-fns": "^4.4.0",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.3"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
