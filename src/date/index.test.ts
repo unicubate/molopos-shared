@@ -10,6 +10,8 @@ import {
   formateUnixIntegerPPp,
   scheduleDate,
   scheduleCount,
+  addMonthsToTimeNowUtcUnixInteger,
+  formateUnixIntegerToDate,
 } from "./index";
 import { RecurrenceEnum } from "../data/recurences";
 
@@ -49,6 +51,29 @@ describe("Date", () => {
     const dateNow = addDaysToTimeDateStartOfDayNowUtc(1);
     expect(dateNow).not.toBeNull();
     expect(dateNow).toBeDefined();
+  });
+
+  it("addMonthsToTimeNowUtcUnixInteger", () => {
+    vi.useFakeTimers();
+    const now = new Date(2026, 11, 28, 14, 0, 0);
+    vi.setSystemTime(now);
+
+    const unix = addMonthsToTimeNowUtcUnixInteger(1);
+    const expected = new Date(2027, 0, 28, 14, 0, 0);
+
+    expect(unix).toBe(Math.floor(expected.getTime() / 1000));
+    expect(formateUnixIntegerPPp(unix, "en")).toBe(
+      formateUnixIntegerPPp(Math.floor(expected.getTime() / 1000), "en"),
+    );
+
+    vi.useRealTimers();
+  });
+
+  it("formateUnixIntegerToDate", () => {
+    const date = new Date(2026, 9, 12, 17, 18, 55, 239);
+    const unix = date.getTime() / 1000;
+    const result = formateUnixIntegerToDate(unix);
+    expect(result).toBe("2026-10-12 17:18:55.239");
   });
 
   it("formateDateMMyyyy", () => {

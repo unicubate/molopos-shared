@@ -97,6 +97,18 @@ export const formateddMMYYYY = (date: DateLike, locale: string) => {
 
 /**
  * @example
+ * formateddMMYYYYHHmm("2026-01-01", "en-US"); // "1 January 2026 00:00"
+ */
+export const formateddMMYYYYHHmm = (date: DateLike, locale: string) => {
+  return date
+    ? formatDateFns(date, "PPPp", {
+        locale: dataFnsLocale[locale],
+      })
+    : NOT_AVAILABLE;
+};
+
+/**
+ * @example
  * formateUnixIntegerPPp(1792794512, "en"); // "24 Oct 2026, 00:28"
  */
 export const formateUnixIntegerPPp = (value: number, locale: string) => {
@@ -109,14 +121,13 @@ export const formateUnixIntegerPPp = (value: number, locale: string) => {
 
 /**
  * @example
- * formateddMMYYYYHHmm("2026-01-01", "en-US"); // "1 January 2026 00:00"
+ * formateUnixIntegerToDate(1760282335); // "2026-10-12 17:18:55.239"
  */
-export const formateddMMYYYYHHmm = (date: DateLike, locale: string) => {
-  return date
-    ? formatDateFns(date, "PPPp", {
-        locale: dataFnsLocale[locale],
-      })
-    : NOT_AVAILABLE;
+export const formateUnixIntegerToDate = (value: number) => {
+  return formatDateFns(
+    new Date(Number(value) * 1000),
+    "yyyy-MM-dd HH:mm:ss.SSS",
+  );
 };
 
 /**
@@ -177,7 +188,15 @@ export const formateToyyyy = (date: Date) => getYear(date);
  * formateDateUnixInteger("2026-01-01T00:00:00Z"); // 1719168000
  */
 export const formateDateUnixInteger = (date: Date) =>
-  Number(formatDateFns(date, "T"));
+  Number(formatDateFns(date, "t"));
+
+/**
+ *
+ * @example
+ * dateTimeNowUtcUnixInteger(); // 1719168000
+ */
+export const dateTimeNowUtcUnixInteger = () =>
+  Number(formatDateFns(dateTimeNowUtc(), "t"));
 
 /**
  * @example
@@ -187,26 +206,25 @@ export const addDaysToTimeNowUtcDate = (value: number) =>
   addDaysFns(dateTimeNowUtc(), Number(value));
 
 /**
- *
- * @example
- * dateTimeNowUtcUnixInteger(); // 1719168000
- */
-export const dateTimeNowUtcUnixInteger = () =>
-  Number(formatDateFns(dateTimeNowUtc(), "T"));
-
-/**
  * @example
  * addMonthsToTimeNowUtcDate(1); // 1719168000
  */
 export const addMonthsToTimeNowUtcUnixInteger = (month: number) =>
-  Number(formatDateFns(addMonthsFns(dateTimeNowUtc(), Number(month)), "T"));
+  Number(formatDateFns(addMonthsFns(dateTimeNowUtc(), Number(month)), "t"));
 
 /**
  * @example
  * addDaysToTimeNowUtcUnixInteger(1); // 1719168000
  */
 export const addDaysToTimeNowUtcUnixInteger = (value: number) =>
-  Number(formatDateFns(addDaysFns(dateTimeNowUtc(), Number(value)), "T"));
+  Number(formatDateFns(addDaysFns(dateTimeNowUtc(), Number(value)), "t"));
+
+/**
+ * @example
+ * addYearsToTimeNowUtcUnixInteger(1); // 1719168000
+ */
+export const addYearsToTimeNowUtcUnixInteger = (value: number) =>
+  Number(formatDateFns(addYearsFns(dateTimeNowUtc(), Number(value)), "t"));
 
 /**
  * @example
