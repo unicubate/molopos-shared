@@ -302,6 +302,7 @@ export enum PagesProviderEnum {
  */
 export enum ApplicationSectionModuleEnum {
   Quote = "QUOTE",
+  Invoice = "INVOICE",
   Product = "PRODUCT",
   Expense = "EXPENSE",
   Project = "PROJECT",
