@@ -147,7 +147,7 @@ export const formateEndTrialDate = (date: Date) => {
   const seconds = totalSeconds % 60;
   const clock = `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
 
-  return { days, clock };
+  return { days, clock, date: end };
 };
 
 /**

@@ -85,24 +85,28 @@ describe("Date", () => {
     expect(formateEndTrialDate(endTrial)).toStrictEqual({
       days: 2,
       clock: "02:30:00",
+      date: endTrial,
     });
 
     vi.setSystemTime(new Date(2026, 11, 30, 14, 0, 0));
     expect(formateEndTrialDate(endTrial)).toStrictEqual({
       days: 0,
       clock: "02:30:00",
+      date: endTrial,
     });
 
     vi.setSystemTime(new Date(2026, 11, 30, 16, 29, 50));
     expect(formateEndTrialDate(endTrial)).toStrictEqual({
       days: 0,
       clock: "00:00:10",
+      date: endTrial,
     });
 
     vi.setSystemTime(new Date(2026, 11, 30, 16, 30, 0));
     expect(formateEndTrialDate(endTrial)).toStrictEqual({
       days: 0,
       clock: "00:00:00",
+      date: endTrial,
     });
 
     vi.useRealTimers();
